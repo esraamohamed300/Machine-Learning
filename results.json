@@ -1,0 +1,261 @@
+{
+ "team_id": "20230046",
+ "version": 21,
+ "self_reported_holdout_recall": 0.6769983686786297,
+ "join": {
+  "unmatched_before": 0.0853600054805782,
+  "unmatched_zones": [
+   "Downtown",
+   "Qalyub"
+  ],
+  "fix": "pickup_zone/dropoff_zone values equal to zones.legacy_name were mapped to zone_name (Downtown -> Downtown District, Qalyub -> Qalyub District); left join on zone_name with validate='many_to_one'; 29194 rows before and after, 0 unmatched after the fix"
+ },
+ "shift": {
+  "field": "est_fare",
+  "day_estimate": "2026-09-02",
+  "detail": {
+   "median_before": 90.5,
+   "median_after": 9400.0,
+   "ratio": 103.86740331491713,
+   "unit_factor_applied": 100.0,
+   "interpretation": "EGP -> piastres (x100) from the new app version",
+   "other_field_ratio_distance_km": 0.9926160337552742,
+   "fare_per_km_max_before": 74.46640316205534,
+   "fare_per_km_min_after": 478.6803009839861,
+   "affected_files": "recent_labelled.csv and holdout_inputs.csv (all rows); trips.csv unaffected"
+  }
+ },
+ "leakage": {
+  "columns_removed": [
+   "actual_trip_time_min",
+   "cancel_reason",
+   "fare_final",
+   "support_ticket_flag"
+  ],
+  "single_feature_auc": {
+   "actual_trip_time_min": 1.0,
+   "cancel_reason": 1.0,
+   "fare_final": 1.0,
+   "support_ticket_flag": 0.6148925400953761
+  }
+ },
+ "mnar": {
+  "weather_missing_share": 0.02188805919024457,
+  "weather_missing_fail_diff": 0.04047385149434321,
+  "rating_missing_share": 0.10395971775022265,
+  "rating_missing_fail_diff": 0.04962885378498605,
+  "interpretation": "informative"
+ },
+ "confounding": {
+  "global_slope": -0.2528430177506832,
+  "within_slope": 0.46897481758166826,
+  "confounder": "pickup_zone_type"
+ },
+ "validation": {
+  "logistic": {
+   "auc": 0.8435219267140688,
+   "recall_at_15": 0.42602633617350893,
+   "brier": 0.12170589641185003,
+   "cost": 0.3606781983216304
+  },
+  "hgb": {
+   "auc": 0.9476633441585647,
+   "recall_at_15": 0.6405886909372579,
+   "brier": 0.062000397859969504,
+   "cost": 0.20054803904778215
+  },
+  "knn_fixed": {
+   "k": 101,
+   "auc": 0.8443878089772436,
+   "recall_at_15": 0.4686289697908598,
+   "brier": 0.12846124126163613,
+   "cost": 0.4197636581606439
+  },
+  "local_k": {
+   "auc": 0.8837123015913566,
+   "recall_at_15": 0.5453137103020914,
+   "brier": 0.09801503071900482,
+   "cost": 0.3308785750984758
+  },
+  "nn": {
+   "auc": 0.9103254927047205,
+   "recall_at_15": 0.5840433772269559,
+   "hidden_layers": [
+    64,
+    32
+   ],
+   "early_stopping": true
+  }
+ },
+ "knn_scaling": "scaled",
+ "investigation": {
+  "recall_before_fix": 0.1402936378466558,
+  "recall_after_fix": 0.6769983686786297
+ },
+ "local_k": {
+  "k_selected_on": "train_only",
+  "n_resamples": 6,
+  "delta_cost_mean": 0.015169000581979323,
+  "delta_cost_std": 0.015133110020517706,
+  "claim": "no_difference",
+  "mean_k_by_zone_type": {
+   "airport": 2.9680284191829487,
+   "downtown": 1.800918836140888,
+   "midtown": 4.500991220617389,
+   "new_city": 2.9048760991207034,
+   "suburb": 3.11978465679677
+  },
+  "failure_case_trip_ids": [
+   128961,
+   128462,
+   123367
+  ],
+  "failure_reasons": [
+   "Local-k gave 1.00 but the trip did not fail: its 3 nearest training trips (117725, 122605, 120557) had consensus 1.00, 1.00, 1.00 and k_i 1, 3, 1, so a few look-alike neighbours (Badr City, 25.0 km, ETA 3.4 min) decided the score while the actual request was served.",
+   "Local-k gave 1.00 but the trip did not fail: its 3 nearest training trips (118685, 114426, 121309) had consensus 1.00, 1.00, 1.00 and k_i 1, 1, 1, so a few look-alike neighbours (6th October, 29.8 km, ETA 7.1 min) decided the score while the actual request was served.",
+   "Local-k gave 0.00 but the trip failed: its 3 nearest training trips (113253, 117282, 116566) had consensus 0.00, 0.00, 0.00 and k_i 1, 1, 1, so a few look-alike neighbours (Downtown, 6.6 km, ETA 17.1 min) decided the score while the failure came from factors the distance features miss."
+  ]
+ },
+ "segment_interpretations": {
+  "0": "Long-distance, card-and-wallet riders: 17% of customers, 4.7 requests each, 16% failure rate, 164 EGP mean fare, 16.1 km, 40% premium, 20% cash, 11% night requests.",
+  "1": "Frequent, short-distance riders: 68% of customers, 5.8 requests each, 21% failure rate, 92 EGP mean fare, 9.9 km, 1% premium, 59% cash, 3% night requests.",
+  "2": "Night-time, occasional riders: 15% of customers, 4.3 requests each, 30% failure rate, 83 EGP mean fare, 11.1 km, 3% premium, 53% cash, 75% night requests."
+ },
+ "review_disagreements": [
+  {
+   "review_id": "0cc62e3e23",
+   "nb_pred": "Very good",
+   "svm_pred": "Very bad",
+   "why": "SVM keys on strong negative words such as yuck and rude, while Naive Bayes is swamped by neutral nightlife words and its large prior for Very good."
+  },
+  {
+   "review_id": "701c470ddb",
+   "nb_pred": "Very good",
+   "svm_pred": "Bad",
+   "why": "A short hedged complaint: SVM learned that the bigram be better signals Bad, but Naive Bayes counts the one liked item and leans to the frequent Very good class."
+  },
+  {
+   "review_id": "ae4dd2fa87",
+   "nb_pred": "Very good",
+   "svm_pred": "Bad",
+   "why": "A mixed review that praises the service before complaining; Naive Bayes adds up positive words like great and be back, while SVM weights the negation bigram not impressed."
+  },
+  {
+   "review_id": "a497c05a38",
+   "nb_pred": "Very good",
+   "svm_pred": "Good",
+   "why": "Lukewarm praise between neighbouring classes: SVM gives weight to hedges like ok and but decent that mark Good, while Naive Bayes follows fantastic and flavor towards Very good."
+  },
+  {
+   "review_id": "eb49e644e4",
+   "nb_pred": "Very good",
+   "svm_pred": "Excellent",
+   "why": "Sarcasm fools both models: the reviewer complains about cockroaches but frames it as a recommendation, so SVM jumps to Excellent and Naive Bayes stays at its prior Very good."
+  },
+  {
+   "review_id": "9cb2b1a3a2",
+   "nb_pred": "Very good",
+   "svm_pred": "Excellent",
+   "why": "SVM rewards strong superlatives such as best and must for Excellent, while Naive Bayes spreads probability over common sports-bar vocabulary and picks the larger Very good class."
+  }
+ ],
+ "nn_scaling": {
+  "auc_scaled": 0.9103254927047205,
+  "auc_unscaled": 0.9069624495952291
+ },
+ "nn_decision": "do_not_deploy",
+ "segmentation": {
+  "method": "kmeans",
+  "k": 3,
+  "features": [
+   "log_requests",
+   "fail_rate",
+   "mean_fare",
+   "mean_dist",
+   "night_share",
+   "cash_share",
+   "premium_share"
+  ],
+  "scaled": true,
+  "silhouette": 0.26235144326398163,
+  "stability_ari": 0.998744923577153,
+  "stability_method": "mean ARI between seed 0 and seeds 1-4 (KMeans n_init=10), same k"
+ },
+ "decision": {
+  "rules_version": "V4",
+  "policy_name": "budget_priced_greedy_with_downgrade",
+  "public_holdout": {
+   "n_requests": 3059,
+   "capacity": 458,
+   "budget": 9177.0,
+   "n_actions": 458,
+   "total_cost": 8595.0,
+   "est_benefit": {
+    "no_action": 0.0,
+    "top_risk_contact": 4041.62,
+    "cost_aware": 9911.0,
+    "proposed": 10322.34
+   }
+  },
+  "segments_analysis": {
+   "validation": "model trained on trips, decisions on recent_labelled (N=3504, capacity 525, budget 10512 EGP), customer history from trips only; simulated benefit with true labels; std = bootstrap over requests (200)",
+   "policy_without_segments_sim": 8745.0,
+   "policy_with_segments_sim": 8382.5,
+   "difference": -362.5,
+   "difference_std": 180.3402336539793,
+   "claim": "hurts",
+   "explanation": "Using segments changed the valuation of 706 sparse-history requests and 195 actions, for a simulated difference of -362.5 EGP against a bootstrap std of 180.3 EGP, so by the 2-std rule the result is hurts. Raising the value of sparse-history customers to their segment average pulled actions towards requests whose loss under the published rule is only 50-70 EGP, so the plan spent slots and budget where the simulator credits less; cluster ids carry no causal effect in the simulator, so the segment-free policy is kept.",
+   "segment_table": [
+    {
+     "cluster": -1,
+     "n_requests": 103,
+     "mean_est_loss": 52.52427184466019,
+     "share_actioned": 0.13592233009708737
+    },
+    {
+     "cluster": 0,
+     "n_requests": 512,
+     "mean_est_loss": 125.09765625,
+     "share_actioned": 0.0625
+    },
+    {
+     "cluster": 1,
+     "n_requests": 2104,
+     "mean_est_loss": 122.92300380228137,
+     "share_actioned": 0.16207224334600762
+    },
+    {
+     "cluster": 2,
+     "n_requests": 340,
+     "mean_est_loss": 92.05882352941177,
+     "share_actioned": 0.2088235294117647
+    }
+   ]
+  },
+  "calibration": {
+   "method": "isotonic regression on the trips-trained HGB",
+   "split": "recent_labelled by time: fit on 2026-09-02..09-08, evaluate on 2026-09-09..09-15",
+   "brier_before": 0.07485848784965922,
+   "brier_after": 0.07101008349953404
+  },
+  "uncertainty": {
+   "metric": "recall_at_15",
+   "point": 0.6405886909372579,
+   "ci_low": 0.6155003481882436,
+   "ci_high": 0.6618022370424828,
+   "method": "bootstrap over validation requests (percentile 95% CI, HGB)",
+   "n_resamples": 200
+  },
+  "error_by_group": {
+   "group": "pickup_zone_type",
+   "miss_rate": {
+    "airport": 0.14166666666666666,
+    "downtown": 0.32,
+    "midtown": 1.0,
+    "new_city": 0.12017167381974249,
+    "suburb": 0.1875
+   },
+   "worst_group": "midtown"
+  }
+ }
+}
